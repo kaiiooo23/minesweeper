@@ -9,14 +9,15 @@
 <body>
     <main class="container">
         <h1>Minesweeper</h1>
-        <p id="status-text" class="status">Memuat Papan...</p>
+        <p id="status" class="status">Memuat Papan...</p>
 
-        <div id="board" classs ="board" aria-label="Papan Minesweeper"></div>
+        <div id="board" class="board" aria-label="Papan Minesweeper"></div>
 
         <div class="controls">
             <button id="reset-button" class="button">Reset</button>
+        </div>
     </main>
 
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
