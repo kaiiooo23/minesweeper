@@ -1,17 +1,17 @@
-import random
+import random #IMPORT dari library python untuk membuat angka acak 
 
 BARIS = 5
 KOLOM = 5
 JUMLAH_BOM = 5
 
-# 8 arah tetangga: (delta_baris, delta_kolom)
+# 8 arah tetangga: (delta_baris, delta_kolom) untuk basis posisi
 ARAH_TETANGGA = [
     (-1, -1), (-1, 0), (-1, 1),
     (0, -1),           (0, 1),
     (1, -1),  (1, 0),  (1, 1),
 ]
 
-
+#Buat fungsi untuk menambah bom secara acak di papan permainan 
 def buat_papan_bom(baris, kolom, jumlah_bom):
     papan = [[0 for _ in range(kolom)] for _ in range(baris)]
     terpasang = 0
@@ -23,15 +23,15 @@ def buat_papan_bom(baris, kolom, jumlah_bom):
             terpasang += 1
     return papan
 
-
+#Buat fungsi untuk menampilkan papan permainan dengan sel tertutup
 def buat_papan_tampil(baris, kolom):
     return [["#" for _ in range(kolom)] for _ in range(baris)]
 
-
+#Buat fungsi untuk mengecek apakah koordinat berada dalam batas papan permainan 
 def dalam_batas(r, c, baris=BARIS, kolom=KOLOM):
     return 0 <= r < baris and 0 <= c < kolom
 
-
+#Buat fungsi untuk menghitung jumlah bom di sekitar sel tertentu
 def hitung_bom_sekitar(papan_bom, r, c):
     total_bom = 0
     for dr, dc in ARAH_TETANGGA:
@@ -40,7 +40,7 @@ def hitung_bom_sekitar(papan_bom, r, c):
             total_bom += 1
     return total_bom
 
-
+#Buat fungsi untuk tampilan posisi baris,kolom, bendera, arahan, yang lebih rapih.
 def tampil_papan(papan_tampil):
     print("\n    " + " ".join(f"{j + 1}" for j in range(KOLOM)))
     print("   +" + "-" * (KOLOM * 2 + 1))
@@ -50,7 +50,7 @@ def tampil_papan(papan_tampil):
         print(f" {label_baris} | {isi_baris}")
     print("\nKeterangan: # = tertutup | F = bendera | 0-8 = jumlah bom sekitar")
 
-
+#Buat fungsi untuk input pengguna masukkan koordinat
 def baca_koordinat(pesan="Masukkan koordinat (contoh B3): "):
     raw = input(pesan).strip().upper()
     if len(raw) < 2:
@@ -59,7 +59,7 @@ def baca_koordinat(pesan="Masukkan koordinat (contoh B3): "):
     huruf = raw[0]
     angka_str = raw[1:]
 
-    if not huruf.isalpha() or not angka_str.isdigit():
+    if not huruf.isalpha() or not angka_str.isdigit():#jika input tidak valid, maka akan mengembalikan None.
         return None
 
     r = ord(huruf) - ord("A")
@@ -69,7 +69,7 @@ def baca_koordinat(pesan="Masukkan koordinat (contoh B3): "):
         return None
     return r, c
 
-
+#Buat fungsi untuk buka sel
 def buka_sel(papan_bom, papan_tampil, r, c):
     if papan_tampil[r][c] != "#":
         return
@@ -84,7 +84,7 @@ def buka_sel(papan_bom, papan_tampil, r, c):
             if dalam_batas(nr, nc) and papan_tampil[nr][nc] == "#":
                 buka_sel(papan_bom, papan_tampil, nr, nc)
 
-
+#Buat fungsi untuk menandai bendera pada sel tertentu 
 def tandai_bendera(papan_tampil, r, c):
     if papan_tampil[r][c] == "#":
         papan_tampil[r][c] = "F"
@@ -95,14 +95,14 @@ def tandai_bendera(papan_tampil, r, c):
     else:
         print(">> Sel sudah terbuka, tidak bisa diberi bendera.")
 
-
+#Buat fungsi untuk mengungkap semua bom ketika permainan berakhir
 def ungkap_semua_bom(papan_bom, papan_tampil):
     for i in range(BARIS):
         for j in range(KOLOM):
             if papan_bom[i][j] == 1:
                 papan_tampil[i][j] = "*"
 
-
+#Buat fungsi untuk mengecek apakah pemain telah menang
 def cek_menang(papan_bom, papan_tampil):
     for i in range(BARIS):
         for j in range(KOLOM):
@@ -111,7 +111,7 @@ def cek_menang(papan_bom, papan_tampil):
                 return False
     return True
 
-
+#Buat fungsi utama untuk menjalankan permainan Minesweeper
 def main():
     papan_bom = buat_papan_bom(BARIS, KOLOM, JUMLAH_BOM)
     papan_tampil = buat_papan_tampil(BARIS, KOLOM)
@@ -162,6 +162,6 @@ def main():
             print("\n>> Selamat! Semua sel aman berhasil dibuka. Kamu menang!")
             break
 
-
+#Tandai agar tidak dijalankan saat diimpot sebagai modul
 if __name__ == "__main__":
     main()
